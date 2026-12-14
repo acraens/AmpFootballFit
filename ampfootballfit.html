@@ -2317,14 +2317,14 @@
     "p2-sls-rdl": ["support (as needed)"], "sls-rdl-t3": ["dumbbells"], "sls-rdl-t4": ["dumbbells"],
     "sls-lunge-t1": ["support"], "sls-lunge-t3": ["dumbbells"],
     "sls-boxjump-t1": ["low step"], "p2-sls-boxjump": ["box"], "sls-boxjump-t3": ["box"], "sls-boxjump-t4": ["box"],
-    "p2-ub-press": ["dumbbells", "band"], "core-carry-t1": ["dumbbell"], "p2-core-carry": ["dumbbells"],
+    "p2-ub-press": ["dumbbells"], "p2-ub-row": ["band"], "p2-ub-pullup": ["pull-up bar", "band"], "core-carry-t1": ["dumbbell"], "p2-core-carry": ["dumbbells"],
     "core-carry-t3": ["dumbbells"], "core-rot-t1": ["resistance band"], "p2-core-rotational": ["resistance band"],
     "core-rot-t3": ["heavy band or cable"],
     // Phase 3
     "sls-decel-t1": ["step / box"], "sls-decel-t3": ["open space"], "sls-decel-t4": ["open space"],
     "sls-broadjump-t1": ["open space", "support (rail/wall)"], "sls-broadjump-t2": ["open space", "support (rail/wall)"], "sls-broadjump-adv": ["open space"],
     "cond-agility-t1": ["cones", "open space"], "cond-agility-t2": ["cones", "open space"], "cond-agility-adv": ["cones", "open space"],
-    "p3-ub-max": ["dumbbells / barbell"], "p3-ub-endurance": ["dumbbells", "band"],
+    "p3-ub-max": ["dumbbells / barbell"], "p3-ub-max-row": ["dumbbells / cable"], "p3-ub-endurance-row": ["band"],
     "p3-cardio-rsa": ["open space"], "cond-sprint-t1": ["open space"], "cond-sprint-t2": ["open space"], "cond-sprint-adv": ["open space"]
   };
 
@@ -2814,11 +2814,11 @@
         focus: "Load Progression",
         categories: {
           singleLegStrength: [].concat(FAM_ECC_SQUAT, FAM_STEPUP, FAM_RDL, FAM_CALF, FAM_CALF_BENT, FAM_WALL_SIT, [
-            { id: "sls-lunge-t1", name: "Lateral step + return (supported)", prescription: "2–3 sets x 8–10 reps, hand support, small range. With your prosthesis on, one hand on a table or rail. Step sideways with your sound leg (about 30 cm), bend that knee a little and push back to the middle.", icon: "🤺", pose: "lateralLunge", progressionGroup: "lateralLunge", tier: 1, targetSetsMin: 2, targetRepsMin: 8 },
-            { id: "p2-sls-lunge", name: "Lateral lunges (sound leg)", prescription: "3 sets x 8–10 reps. With your prosthesis on. Take a wide step sideways with your sound leg (about 1.5 times shoulder width), sink into that knee with your hips back, the other leg straight. Push back to the middle. Keep support within reach.", icon: "🤺", pose: "lateralLunge", progressionGroup: "lateralLunge", tier: 2, targetSetsMin: 3, targetRepsMin: 8 },
-            { id: "sls-lunge-t3", name: "Lateral lunge (loaded)", prescription: "3 sets x 8–10 reps, add load, increase range. As in level 2, with a dumbbell against your chest (4–8 kg) and a slightly bigger step.", icon: "🤺", pose: "lateralLunge", progressionGroup: "lateralLunge", tier: 3, targetSetsMin: 3, targetRepsMin: 8 },
+            { id: "sls-lunge-t1", name: "Lateral step + return (supported)", prescription: "2–3 sets x 8–10 reps, hand support, small range. With your prosthesis on, one hand on a table or rail. Step sideways with your sound leg (about 30 cm), bend that knee a little and push back to the middle.", icon: "🤺", pose: "lateralLunge", progressionGroup: "lateralLunge", tier: 1, targetSetsMin: 2, targetRepsMin: 8, requiresProsthesis: true },
+            { id: "p2-sls-lunge", name: "Lateral lunges (sound leg)", prescription: "3 sets x 8–10 reps. With your prosthesis on. Take a wide step sideways with your sound leg (about 1.5 times shoulder width), sink into that knee with your hips back, the other leg straight. Push back to the middle. Keep support within reach.", icon: "🤺", pose: "lateralLunge", progressionGroup: "lateralLunge", tier: 2, targetSetsMin: 3, targetRepsMin: 8, requiresProsthesis: true },
+            { id: "sls-lunge-t3", name: "Lateral lunge (loaded)", prescription: "3 sets x 8–10 reps, add load, increase range. As in level 2, with a dumbbell against your chest (4–8 kg) and a slightly bigger step.", icon: "🤺", pose: "lateralLunge", progressionGroup: "lateralLunge", tier: 3, targetSetsMin: 3, targetRepsMin: 8, requiresProsthesis: true },
             { id: "sls-lunge-t4", name: "Lateral bound (skater hop)", prescription: "3 sets x 6–8 reps, controlled stick-the-landing each rep. On your sound leg: jump sideways (30–50 cm) and land on the same leg with a bent knee. Hold the landing for 2 seconds and jump back. Start next to a wall or with a partner.", icon: "🤺", pose: "lateralLunge", progressionGroup: "lateralLunge", tier: 4, targetSetsMin: 3, targetRepsMin: 6, requiresAdvancedUnlock: true },
-            { id: "sls-boxjump-t1", name: "Step-down practice (controlled landing only)", prescription: "2–3 sets x 6–8 reps, low step, no jump (landing mechanics only). Stand on a low step (10–20 cm), hand on the rail or crutches at hand. Lower yourself and land on your sound leg: ball of the foot first, then the heel, knee slightly bent. Hold for 2 seconds. Do not jump.", icon: "📦", pose: "boxJump", progressionGroup: "boxJump", tier: 1, targetSetsMin: 2, targetRepsMin: 6 },
+            { id: "sls-boxjump-t1", name: "Step-down landing hold", prescription: "2–3 sets x 6–8 reps, low step, no jump. Stand on a low step (10–20 cm), hand on the rail or crutches at hand. Lower yourself and land on your sound leg: ball of the foot first, then the heel, knee slightly bent and over the foot, trunk slightly forward. Hold the landing for 2–3 seconds. Do not jump.", icon: "📦", pose: "boxJump", progressionGroup: "boxJump", tier: 1, targetSetsMin: 2, targetRepsMin: 6 },
             { id: "p2-sls-boxjump", name: "Box jumps (low height, controlled landing)", prescription: "3 sets x 4–6 reps, focus on soft landing mechanics. Jump from your sound leg (or from both feet with your prosthesis) onto a low, sturdy box (15–20 cm). Land softly with a bent knee, stand up and step or lower yourself carefully back down. Do not jump back down.", icon: "📦", pose: "boxJump", progressionGroup: "boxJump", tier: 2, targetSetsMin: 3, targetRepsMin: 4 },
             { id: "sls-boxjump-t3", name: "Box jump (increased height, single-leg landing focus)", prescription: "3 sets x 4–6 reps, progress height only after landing mechanics confirmed solid", icon: "📦", pose: "boxJump", progressionGroup: "boxJump", tier: 3, targetSetsMin: 3, targetRepsMin: 4 },
             { id: "sls-boxjump-t4", name: "Increased height, single-leg takeoff/landing", prescription: "3 sets x 4–5 reps. Take off from your sound leg and land on the same leg on a higher box (30–40 cm). Step down calmly. Only when every landing at level 3 is stable.", icon: "📦", pose: "boxJump", progressionGroup: "boxJump", tier: 4, targetSetsMin: 3, targetRepsMin: 4, requiresAdvancedUnlock: true },
@@ -2826,7 +2826,9 @@
             { id: "sls-stairs-slow", name: "Slow stair descent", prescription: "2–3 sets x 1 flight of stairs. Go down one step at a time, lowering yourself slowly on the sound leg (2–3 seconds per step), hand on the rail. Use crutches or prosthesis as you normally do on stairs.", icon: "🪜", pose: "stairDescent" }
           ]),
           upperBody: [].concat(FAM_DIPS, FAM_SCAP, FAM_CUFF, [
-            { id: "p2-ub-press", name: "Presses/rows/pulls (increased load)", prescription: "3–4 sets x 8–12 reps. Shoulder press and rows as in phase 1, with a heavier weight or stronger band. Choose a weight that makes the last 2 reps hard with good technique. Optional: pull-ups on a bar with a resistance band for help.", icon: "🏋️‍♀️", pose: "press" },
+            { id: "p2-ub-press", name: "Shoulder press (increased load)", prescription: "3–4 sets x 8–12 reps. As the phase 1 shoulder press, with a heavier weight or stronger band. Choose a weight that makes the last 2 reps hard with good technique.", icon: "🏋️‍♀️", pose: "press" },
+            { id: "p2-ub-row", name: "Row (increased load)", prescription: "3–4 sets x 8–12 reps. As the band row, with a heavier weight or stronger band. Choose a weight that makes the last 2 reps hard with good technique.", icon: "🚣", pose: "row" },
+            { id: "p2-ub-pullup", name: "Band-assisted pull-up (optional)", prescription: "3–4 sets x 8–12 reps. Pull-ups on a bar with a resistance band for help. Skip this exercise if you have no bar.", icon: "🧗" },
             { id: "p2-ub-plyo", name: "Explosive push variation (e.g. plyo push-ups, if cleared)", prescription: "3 sets x 4–6 reps. From a push-up, push up so hard that your hands leave the floor for a moment, and land softly with elbows slightly bent. Easier: hands on a bench. Only when you can do 3 x 15 push-ups on your toes without pain.", icon: "💥", pose: "pushUp" }
           ]),
           core: [
@@ -2862,7 +2864,7 @@
             { id: "p3-sls-hop", name: "Single-leg hops/bounds", prescription: "3–4 sets x 4–6 reps, progress distance/height gradually. Hop forward on your sound leg over a short distance (30–50 cm) and land softly and stable. Make the hop bigger only when 6 landings in a row are stable.", icon: "🦘", pose: "singleLegHop", progressionGroup: "singleLegHop", tier: 2, targetSetsMin: 3, targetRepsMin: 4 },
             { id: "sls-hop-t3", name: "Single-leg bounds (distance/height progression)", prescription: "3–4 sets x 4–6 reps, progressive distance or height. As in level 2, with a longer distance or more height. Increase only while every landing stays stable.", icon: "🦘", pose: "singleLegHop", progressionGroup: "singleLegHop", tier: 3, targetSetsMin: 3, targetRepsMin: 4 },
             { id: "sls-hop-t4", name: "Hop-to-stick with change of direction", prescription: "3–4 sets x 4–6 reps, multi-directional. Hop on your sound leg forward, sideways or diagonally, a different direction each time. Hold each landing for 2 seconds before the next hop.", icon: "🦘", pose: "singleLegHop", progressionGroup: "singleLegHop", tier: 4, targetSetsMin: 3, targetRepsMin: 4, requiresAdvancedUnlock: true },
-            { id: "sls-decel-t1", name: "Static landing hold practice", prescription: "2–3 sets x 4–6 reps, step down and hold landing position 2–3s. Lower yourself from a low step (10–20 cm), land on your sound leg and hold the landing for 2–3 seconds: knee slightly bent and over the foot, trunk slightly forward.", icon: "🛑", pose: "decelLanding", progressionGroup: "decelLanding", tier: 1, targetSetsMin: 2, targetRepsMin: 4 },
+            { id: "sls-decel-t1", name: "Step-down landing hold", prescription: "2–3 sets x 6–8 reps, low step, no jump. Stand on a low step (10–20 cm), hand on the rail or crutches at hand. Lower yourself and land on your sound leg: ball of the foot first, then the heel, knee slightly bent and over the foot, trunk slightly forward. Hold the landing for 2–3 seconds. Do not jump.", icon: "🛑", pose: "decelLanding", progressionGroup: "decelLanding", tier: 1, targetSetsMin: 2, targetRepsMin: 6 },
             { id: "p3-sls-decel", name: "Deceleration/landing mechanics", prescription: "3–4 sets x 4–6 reps, focus on control not max output. Walk forward on crutches for 3–5 m, slow down in 2–3 steps and come to a stop in a stable position. Control comes before speed.", icon: "🛑", pose: "decelLanding", progressionGroup: "decelLanding", tier: 2, targetSetsMin: 3, targetRepsMin: 4 },
             { id: "sls-decel-t3", name: "Deceleration from approach/light sprint", prescription: "3–4 sets x 4–6 reps, add short approach run before landing. As in level 2 with a run-up of 5–10 m at about half speed. Stop within 2–3 steps.", icon: "🛑", pose: "decelLanding", progressionGroup: "decelLanding", tier: 3, targetSetsMin: 3, targetRepsMin: 4 },
             { id: "sls-decel-t4", name: "Decel from sprint approach + cut", prescription: "3–4 sets x 4–6 reps, add directional change on landing. As in level 3 with a faster run-up. Change direction (45–90 degrees) right after slowing down.", icon: "🛑", pose: "decelLanding", progressionGroup: "decelLanding", tier: 4, targetSetsMin: 3, targetRepsMin: 4, requiresAdvancedUnlock: true },
@@ -2874,8 +2876,10 @@
             { id: "cond-agility-adv", name: "Reactive agility (cone touches / cutting)", prescription: "3–4 sets x 20–30s, sound-leg cone-touch reactive pattern or single-leg cutting drill", icon: "🚧", pose: "reactiveAgility", progressionGroup: "reactiveAgility", tier: 3, targetSetsMin: 3, targetRepsMin: 20, requiresAdvancedUnlock: true }
           ]),
           upperBody: [].concat(FAM_DIPS, FAM_CUFF, [
-            { id: "p3-ub-max", name: "Maximal strength block", prescription: "3–5 sets x 3–6 reps, higher load. Shoulder press, rows or dips with a heavy weight: choose a weight that allows at most 6 good reps. Rest 2–3 minutes between sets.", icon: "🏋️‍♂️", pose: "press" },
-            { id: "p3-ub-endurance", name: "Muscular endurance maintenance", prescription: "2–3 sets x 15–20 reps. Push-ups, band rows and dips with little weight and short rest (30–60 s) between sets.", icon: "🔁", pose: "pushUp" }
+            { id: "p3-ub-max", name: "Heavy shoulder press", prescription: "3–5 sets x 3–6 reps, higher load. Choose a weight that allows at most 6 good reps. Rest 2–3 minutes between sets.", icon: "🏋️‍♂️", pose: "press" },
+            { id: "p3-ub-max-row", name: "Heavy row", prescription: "3–5 sets x 3–6 reps, higher load. Choose a weight that allows at most 6 good reps. Rest 2–3 minutes between sets.", icon: "🚣", pose: "row" },
+            { id: "p3-ub-endurance", name: "Push-ups, endurance sets", prescription: "2–3 sets x 15–20 reps with short rest (30–60 s) between sets.", icon: "🔁", pose: "pushUp" },
+            { id: "p3-ub-endurance-row", name: "Band rows, endurance sets", prescription: "2–3 sets x 15–20 reps with a light band and short rest (30–60 s) between sets.", icon: "🚣", pose: "row" }
           ]),
           core: [
             { id: "p3-core-fatigue", name: "Dynamic stability under fatigue", prescription: "e.g. plank variations performed immediately after interval cardio, 2–3 sets x 20–30s", icon: "🥵", pose: "plank" }
@@ -3228,6 +3232,11 @@
   // family, so the user sees one slot per movement, not three redundant
   // versions. Non-tiered exercises (mobility, cardio, step-ups, etc.) are
   // always shown as-is.
+  function trainsWithoutProsthesis() {
+    var profile = getProfile();
+    return !!(profile && profile.prostheticUse === "never");
+  }
+
   function filterToPreferredTier(exercises) {
     return exercises.filter(function (ex) {
       if (ex.requiresAdvancedUnlock && !qualifiesForAdvancedContent()) return false;
@@ -3235,6 +3244,9 @@
       // list, the session plan and the Log checklist until their own
       // "discussed with my care team" confirmation is given.
       if (ex.requiresGuidedConsent && !hasGuidedConsent(ex.id)) return false;
+      // Exercises that need a prosthesis stay out for players who train
+      // without one (profile: prosthetic use "never").
+      if (ex.requiresProsthesis && trainsWithoutProsthesis()) return false;
       if (!ex.progressionGroup) return true;
       return ex.tier === getPreferredTier(ex.progressionGroup);
     });
