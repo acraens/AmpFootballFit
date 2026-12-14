@@ -1164,6 +1164,7 @@
     gap: 8px;
   }
 
+  body.web-build .native-only { display: none !important; }
   .dashboard-header-row {
     display: flex;
     align-items: center;
@@ -1284,7 +1285,7 @@
       <span class="dot" data-step="4"></span>
       <span class="dot" data-step="5"></span>
       <span class="dot" data-step="6"></span>
-      <span class="dot" data-step="7"></span>
+      <span class="dot native-only" data-step="7"></span>
     </div>
 
     <form id="onboarding-form" novalidate>
@@ -1342,11 +1343,11 @@
         <label for="ob-activity-mode">Current activity level</label>
         <select id="ob-activity-mode">
           <option value="">-- Select --</option>
-          <option value="K0">K0</option>
-          <option value="K1">K1</option>
-          <option value="K2">K2</option>
-          <option value="K3">K3</option>
-          <option value="K4">K4</option>
+          <option value="K0">K0: no walking with a prosthesis</option>
+          <option value="K1">K1: at home, one slow pace</option>
+          <option value="K2">K2: outdoors, kerbs and stairs</option>
+          <option value="K3">K3: varied speed, most obstacles</option>
+          <option value="K4">K4: high impact or sport</option>
           <option value="unsure">Not sure (describe in plain language)</option>
         </select>
 
@@ -1425,7 +1426,7 @@
       <div class="onboarding-step" data-step="6">
         <h2>Review</h2>
         <div id="onboarding-summary" class="card"></div>
-        <p class="field-note">You can change these later from Settings.</p>
+        <p class="field-note">You can change these later in Settings.</p>
       </div>
 
       <div class="onboarding-step" data-step="7">
@@ -1452,7 +1453,7 @@
     <div id="advanced-disclaimer-form" style="padding: 20px;">
       <h2>Before this unlocks</h2>
       <p>These exercises are more advanced: added load, explosive/plyometric movement, or change-of-direction demand. They're intended for athletes already training at full capacity, not for players returning after a break or injury.</p>
-      <p>The exercise program was reviewed by a physiotherapist (November 2026). You're still responsible for judging your own readiness on any given day.</p>
+      <p>The exercise program was reviewed by Lise Machiels, physiotherapist, for content feedback and adjustments to the exercise program (November and December 2026). You're still responsible for judging your own readiness on any given day.</p>
       <div class="onboarding-nav">
         <button type="button" class="btn secondary" id="advanced-disclaimer-decline">Not yet</button>
         <button type="button" class="btn" id="advanced-disclaimer-accept">Continue</button>
@@ -1490,7 +1491,7 @@
 
 <div id="app">
   <header class="app-header">
-    <div class="profile-photo-circle profile-photo-circle-tiny" id="app-header-photo">
+    <div class="profile-photo-circle profile-photo-circle-tiny native-only" id="app-header-photo">
       <svg viewBox="0 0 24 24" class="profile-photo-placeholder-icon"><path d="M12 12c2.7 0 4.9-2.2 4.9-4.9S14.7 2.2 12 2.2 7.1 4.4 7.1 7.1 9.3 12 12 12zm0 2.5c-3.9 0-9.8 2-9.8 5.9v1.4h19.6v-1.4c0-3.9-5.9-5.9-9.8-5.9z"/></svg>
     </div>
     <div class="app-header-text">
@@ -1504,7 +1505,7 @@
       <h2 data-i18n="tab.dashboard">Dashboard</h2>
 
       <div class="dashboard-header-row" id="dashboard-header-row">
-        <div class="profile-photo-circle profile-photo-circle-small" id="dashboard-photo-preview">
+        <div class="profile-photo-circle profile-photo-circle-small native-only" id="dashboard-photo-preview">
           <svg viewBox="0 0 24 24" class="profile-photo-placeholder-icon"><path d="M12 12c2.7 0 4.9-2.2 4.9-4.9S14.7 2.2 12 2.2 7.1 4.4 7.1 7.1 9.3 12 12 12zm0 2.5c-3.9 0-9.8 2-9.8 5.9v1.4h19.6v-1.4c0-3.9-5.9-5.9-9.8-5.9z"/></svg>
         </div>
         <p class="dashboard-header-text">Welcome back</p>
@@ -1599,8 +1600,6 @@
 
       <p class="field-note hidden" id="program-session-info" style="text-align: center; margin: -8px 0 16px;"></p>
 
-      <div id="program-exercise-groups"></div>
-
       <details class="card" id="program-safety-card">
         <summary><strong>Safety and match days</strong></summary>
         <ul class="ob-intro-list">
@@ -1611,8 +1610,11 @@
           <li><strong>Day after a matchday:</strong> light or unloaded exercise, such as swimming.</li>
           <li><strong>After week 12:</strong> keep doing the program to maintain your level, and keep building reps or weight where you can.</li>
         </ul>
-        <p class="field-note">Based on a review by a physiotherapist (November 2026). It does not replace advice from your own physio, doctor or prosthetist.</p>
+        <p class="field-note">Based on a review by Lise Machiels, physiotherapist (November and December 2026). It does not replace advice from your own physio, doctor or prosthetist.</p>
       </details>
+
+      <div id="program-exercise-groups"></div>
+
 
       <div class="card" id="custom-exercise-card">
         <h3>Add a custom exercise</h3>
@@ -1698,6 +1700,7 @@
 
       <div class="card">
         <h3>Session adherence</h3>
+        <p class="field-note">Last 12 weeks. Each column is a week, each square a day. A coloured square is a day with a logged session.</p>
         <div id="progress-heatmap"></div>
       </div>
 
@@ -1764,7 +1767,7 @@
       </div>
       <p id="settings-search-status" class="field-note hidden" role="status"></p>
 
-      <div class="card" data-search="picture avatar camera selfie image" id="settings-photo-card">
+      <div class="card native-only" data-search="picture avatar camera selfie image" id="settings-photo-card">
         <h3>Profile photo</h3>
         <div class="profile-photo-row">
           <div class="profile-photo-circle" id="settings-photo-preview">
@@ -1812,11 +1815,11 @@
         <label for="settings-activity-mode">Current activity level</label>
         <select id="settings-activity-mode">
           <option value="">-- Select --</option>
-          <option value="K0">K0</option>
-          <option value="K1">K1</option>
-          <option value="K2">K2</option>
-          <option value="K3">K3</option>
-          <option value="K4">K4</option>
+          <option value="K0">K0: no walking with a prosthesis</option>
+          <option value="K1">K1: at home, one slow pace</option>
+          <option value="K2">K2: outdoors, kerbs and stairs</option>
+          <option value="K3">K3: varied speed, most obstacles</option>
+          <option value="K4">K4: high impact or sport</option>
           <option value="unsure">Not sure (describe in plain language)</option>
         </select>
 
@@ -2438,7 +2441,10 @@
   // ---------------------------------------------------------------------
   // Onboarding wizard
   // ---------------------------------------------------------------------
-  var ONBOARDING_TOTAL_STEPS = 7;
+  // The photo step is the last step and works only in the installed
+  // Android app; the browser version ends at the review step.
+  var ONBOARDING_TOTAL_STEPS = isNativeApp() ? 7 : 6;
+  if (!isNativeApp()) document.body.classList.add("web-build");
   var onboardingStep = 1;
 
   var ONBOARDING_LABELS = {
@@ -2487,7 +2493,10 @@
       dot.classList.toggle("done", dotStep < n);
     });
     el("ob-back").style.visibility = n === 1 ? "hidden" : "visible";
-    if (n === ONBOARDING_PHOTO_STEP) {
+    if (n === ONBOARDING_REVIEW_STEP && n === ONBOARDING_TOTAL_STEPS) {
+      // Browser version: the review step is the last step.
+      el("ob-next").textContent = "Get started";
+    } else if (n === ONBOARDING_PHOTO_STEP) {
       // The photo step is also the last step.
       el("ob-next").textContent = hasProfilePhoto() ? "Get started" : "Skip and get started";
     } else if (n === ONBOARDING_INTRO_STEP) {
@@ -2791,7 +2800,7 @@
           ],
           mobility: [
             { id: "p1-mob-hipflexor", name: "Hip flexor mobility", prescription: "Daily, 2–3 x 30s/side", icon: "🧘‍♂️", pose: "mobilityLunge" },
-            { id: "p1-mob-hamstring", name: "Hamstring mobility", prescription: "Daily, 2–3 x 30s/side", icon: "🦵", pose: "mobilityHamstring" },
+            { id: "p1-mob-hamstring", name: "Hamstring mobility", prescription: "Daily, 2–3 x 30s/side. Seated, also without your prosthesis: sit on the floor with your leg or legs straight and lean forward from the hips, knees straight. Standing: heel on a low step, knee straight, lean forward from the hips, with one hand on a rail or wall for balance.", icon: "🦵", pose: "mobilityHamstring" },
             { id: "p1-mob-shoulder", name: "Shoulder/thoracic mobility", prescription: "Daily, 2–3 x 30s/side or 8–10 reps", icon: "🙆‍♂️", pose: "mobilityShoulder" },
             { id: "p1-mob-calf", name: "Calf stretch (sound leg)", prescription: "Daily, 2–3 x 30s, once with a straight knee and once with a bent knee.", icon: "🦶", pose: "mobilityHamstring" }
           ]
@@ -2835,7 +2844,7 @@
           mobility: [
             { id: "p2-mob-dynamic", name: "Dynamic warm-up sequence", prescription: "5–8 min before each session", icon: "🔥", pose: "mobilityShoulder" },
             { id: "p2-mob-hipflexor", name: "Hip flexor mobility", prescription: "Daily, 2–3 x 30s/side", icon: "🧘‍♂️", pose: "mobilityLunge" },
-            { id: "p2-mob-hamstring", name: "Hamstring mobility", prescription: "Daily, 2–3 x 30s/side", icon: "🦵", pose: "mobilityHamstring" },
+            { id: "p2-mob-hamstring", name: "Hamstring mobility", prescription: "Daily, 2–3 x 30s/side. Seated, also without your prosthesis: sit on the floor with your leg or legs straight and lean forward from the hips, knees straight. Standing: heel on a low step, knee straight, lean forward from the hips, with one hand on a rail or wall for balance.", icon: "🦵", pose: "mobilityHamstring" },
             { id: "p2-mob-shoulder", name: "Shoulder/thoracic mobility", prescription: "Daily, 2–3 x 30s/side or 8–10 reps", icon: "🙆‍♂️", pose: "mobilityShoulder" },
             { id: "p2-mob-calf", name: "Calf stretch (sound leg)", prescription: "Daily, 2–3 x 30s, once with a straight knee and once with a bent knee.", icon: "🦶", pose: "mobilityHamstring" }
           ]
@@ -2921,7 +2930,7 @@
           mobility: [
             { id: "p3-mob-dynamic", name: "Dynamic warm-up sequence", prescription: "5–8 min before each session", icon: "🔥", pose: "mobilityShoulder" },
             { id: "p3-mob-hipflexor", name: "Hip flexor mobility", prescription: "Daily, 2–3 x 30s/side", icon: "🧘‍♂️", pose: "mobilityLunge" },
-            { id: "p3-mob-hamstring", name: "Hamstring mobility", prescription: "Daily, 2–3 x 30s/side", icon: "🦵", pose: "mobilityHamstring" },
+            { id: "p3-mob-hamstring", name: "Hamstring mobility", prescription: "Daily, 2–3 x 30s/side. Seated, also without your prosthesis: sit on the floor with your leg or legs straight and lean forward from the hips, knees straight. Standing: heel on a low step, knee straight, lean forward from the hips, with one hand on a rail or wall for balance.", icon: "🦵", pose: "mobilityHamstring" },
             { id: "p3-mob-shoulder", name: "Shoulder/thoracic mobility", prescription: "Daily, 2–3 x 30s/side or 8–10 reps", icon: "🙆‍♂️", pose: "mobilityShoulder" },
             { id: "p3-mob-calf", name: "Calf stretch (sound leg)", prescription: "Daily, 2–3 x 30s, once with a straight knee and once with a bent knee.", icon: "🦶", pose: "mobilityHamstring" }
           ]
