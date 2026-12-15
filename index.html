@@ -3447,6 +3447,7 @@
   // (reviewing physiotherapist's advice, now stated with every exercise).
   var CATEGORY_MINUTE_ESTIMATE = { singleLegStrength: 7, upperBody: 6, core: 5, mobility: 2, supplementary: 2 };
   var CARDIO_DEFAULT_MINUTES = 15;
+  var CARDIO_MIN_MINUTES = 10;
 
   function estimateExerciseMinutes(ex, catKey) {
     if (catKey === "cardio") {
@@ -3479,22 +3480,42 @@
     });
 
     var trimmed = false;
+    items.forEach(function (item) { item.minutes = estimateExerciseMinutes(item.ex, item.category); });
     if (sessionMinutes) {
-      var total = items.reduce(function (sum, item) { return sum + estimateExerciseMinutes(item.ex, item.category); }, 0);
-      var priorityIdx = 0;
-      while (total > sessionMinutes && items.length > 1 && priorityIdx < SESSION_TRIM_PRIORITY.length) {
-        var catToTrim = SESSION_TRIM_PRIORITY[priorityIdx];
-        var lastIdx = -1;
+      var total = items.reduce(function (sum, item) { return sum + item.minutes; }, 0);
+      var dropLast = function (catToTrim) {
         for (var i = items.length - 1; i >= 0; i--) {
-          if (items[i].category === catToTrim) { lastIdx = i; break; }
+          if (items[i].category === catToTrim) {
+            total -= items[i].minutes;
+            items.splice(i, 1);
+            trimmed = true;
+            return true;
+          }
         }
-        if (lastIdx === -1) {
-          priorityIdx += 1;
-          continue;
-        }
-        total -= estimateExerciseMinutes(items[lastIdx].ex, items[lastIdx].category);
-        items.splice(lastIdx, 1);
+        return false;
+      };
+      // 1. Supplementary techniques go first: they can be done outside
+      //    the session.
+      while (total > sessionMinutes && items.length > 1 && dropLast("supplementary")) {}
+      // 2. A session that is still a little too long keeps its cardio and
+      //    mobility: the cardio block is shortened (Alex, 2026-12-15),
+      //    but not below CARDIO_MIN_MINUTES.
+      items.forEach(function (item) {
+        if (total <= sessionMinutes || item.category !== "cardio") return;
+        var cut = Math.min(total - sessionMinutes, item.minutes - CARDIO_MIN_MINUTES);
+        if (cut <= 0) return;
+        var newMinutes = Math.round(item.minutes - cut);
+        total -= item.minutes - newMinutes;
+        item.minutes = newMinutes;
+        item.ex = Object.assign({}, item.ex, {
+          prescription: "Shortened to " + newMinutes + " min to fit your session. " + (item.ex.prescription || "")
+        });
         trimmed = true;
+      });
+      // 3. Far too long: drop exercises in the old order. Single-leg
+      //    strength is the program's core content, so it goes last.
+      for (var p = 0; p < SESSION_TRIM_PRIORITY.length; p++) {
+        while (total > sessionMinutes && items.length > 1 && dropLast(SESSION_TRIM_PRIORITY[p])) {}
       }
     }
 
@@ -5523,7 +5544,7 @@
     var phase = getPhaseByNumber(state.currentPhase);
     if (!phase) return;
     var plan = buildSessionPlanForPhase(phase);
-    var minutes = Math.round(plan.items.reduce(function (sum, item) { return sum + estimateExerciseMinutes(item.ex, item.category); }, 0));
+    var minutes = Math.round(plan.items.reduce(function (sum, item) { return sum + (item.minutes || estimateExerciseMinutes(item.ex, item.category)); }, 0));
     var week = weekInPhase(state, phase);
     var bits = [
       "Phase " + phase.number + " " + PHASE_SHORT_NAMES[phase.number],
