@@ -3443,7 +3443,9 @@
   // data, so this is a deliberately simple fixed per-category estimate
   // for trimming order rather than an attempt to parse exact set/rep
   // counts; it only needs to be roughly right, not to the minute.
-  var CATEGORY_MINUTE_ESTIMATE = { singleLegStrength: 5, upperBody: 4, core: 3, mobility: 2, supplementary: 2 };
+  // Raised 2026-12-15 to include about 2 minutes of rest between sets
+  // (reviewing physiotherapist's advice, now stated with every exercise).
+  var CATEGORY_MINUTE_ESTIMATE = { singleLegStrength: 7, upperBody: 6, core: 5, mobility: 2, supplementary: 2 };
   var CARDIO_DEFAULT_MINUTES = 15;
 
   function estimateExerciseMinutes(ex, catKey) {
